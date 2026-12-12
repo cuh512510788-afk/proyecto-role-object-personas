@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="690" viewBox="0 0 1140 690">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 20px; font-weight: bold; fill: #1e293b; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 13px; fill: #475569; }
+      .actor-box { fill: #1e3a8a; stroke: #0f172a; stroke-width: 1.5; }
+      .ent-box { fill: #0f766e; stroke: #0f172a; stroke-width: 1.5; }
+      .role-box { fill: #4338ca; stroke: #0f172a; stroke-width: 1.5; }
+      .actor-text { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; fill: #ffffff; }
+      .lifeline { stroke: #64748b; stroke-width: 1.5; stroke-dasharray: 6,5; }
+      .msg { font-family: Consolas, monospace; font-size: 11px; fill: #0f172a; }
+      .ok { font-family: Consolas, monospace; font-size: 11px; fill: #047857; font-weight: bold; }
+    </style>
+    <marker id="seq-arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#1e293b"/>
+    </marker>
+    <marker id="seq-ok" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#047857"/>
+    </marker>
+  </defs>
+
+  <rect width="1140" height="690" fill="#f8fafc"/>
+  <text x="30" y="36" class="title">Diagrama de Secuencia UML — Ejecución de Múltiples Roles en PersonaBase</text>
+  <text x="30" y="56" class="subtitle">Una misma entidad PersonaBase ejecuta RolAutorCodigo y RolRevisorArquitectura en secuencia</text>
+
+  <!-- Participantes -->
+  <rect x="40" y="80" width="195" height="42" rx="5" class="actor-box"/>
+  <text x="137" y="106" text-anchor="middle" class="actor-text">CoordinadorActividades</text>
+
+  <rect x="305" y="80" width="175" height="42" rx="5" class="ent-box"/>
+  <text x="392" y="106" text-anchor="middle" class="actor-text">PersonaBase</text>
+
+  <rect x="555" y="80" width="215" height="42" rx="5" class="role-box"/>
+  <text x="662" y="106" text-anchor="middle" class="actor-text">RolAutorCodigo</text>
+
+  <rect x="845" y="80" width="245" height="42" rx="5" class="role-box"/>
+  <text x="967" y="106" text-anchor="middle" class="actor-text">RolRevisorArquitectura</text>
+
+  <!-- Lineas de vida -->
+  <line x1="137" y1="122" x2="137" y2="660" class="lifeline"/>
+  <line x1="392" y1="122" x2="392" y2="660" class="lifeline"/>
+  <line x1="662" y1="122" x2="662" y2="660" class="lifeline"/>
+  <line x1="967" y1="122" x2="967" y2="660" class="lifeline"/>
+
+  <!-- Rol 1: Autor de codigo -->
+  <line x1="137" y1="168" x2="392" y2="168" stroke="#1e293b" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+  <text x="150" y="161" class="msg">1. obtenerRol(RolAutorCodigo.class)</text>
+
+  <line x1="392" y1="212" x2="137" y2="212" stroke="#047857" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#seq-ok)"/>
+  <text x="150" y="205" class="ok">2. Optional.of(rolAutor)</text>
+
+  <line x1="137" y1="262" x2="662" y2="262" stroke="#1e293b" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+  <text x="150" y="255" class="msg">3. publicarCambio("feat/role-object", "...")</text>
+
+  <line x1="662" y1="312" x2="137" y2="312" stroke="#047857" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#seq-ok)"/>
+  <text x="150" y="305" class="ok">4. Cambio publicado con identidad conservada</text>
+
+  <!-- Rol 2: Revisor de arquitectura -->
+  <line x1="137" y1="385" x2="392" y2="385" stroke="#1e293b" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+  <text x="150" y="378" class="msg">5. obtenerRol(RolRevisorArquitectura.class)</text>
+
+  <line x1="392" y1="430" x2="137" y2="430" stroke="#047857" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#seq-ok)"/>
+  <text x="150" y="423" class="ok">6. Optional.of(rolRevisor)</text>
+
+  <line x1="137" y1="485" x2="967" y2="485" stroke="#1e293b" stroke-width="1.6" marker-end="url(#seq-arrow)"/>
+  <text x="150" y="478" class="msg">7. aprobarDiseno("modulo-roles", "APROBADO")</text>
+
+  <line x1="967" y1="540" x2="137" y2="540" stroke="#047857" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#seq-ok)"/>
+  <text x="150" y="533" class="ok">8. Diseño aprobado sobre misma PersonaBase</text>
+</svg>

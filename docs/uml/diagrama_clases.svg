@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="710" viewBox="0 0 1140 710">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 20px; font-weight: bold; fill: #1e293b; }
+      .subtitle { font-family: Arial, sans-serif; font-size: 13px; fill: #475569; }
+      .pkg { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 6,4; }
+      .pkg-label { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; fill: #334155; }
+      .box { fill: #ffffff; stroke: #1e3a8a; stroke-width: 1.8; }
+      .box-header { fill: #1e3a8a; }
+      .box-header-iface { fill: #0f766e; }
+      .box-header-role { fill: #4338ca; }
+      .class-name { font-family: Arial, sans-serif; font-size: 12.5px; font-weight: bold; fill: #ffffff; }
+      .stereotype { font-family: Arial, sans-serif; font-size: 10.5px; font-style: italic; fill: #e2e8f0; }
+      .member { font-family: Consolas, monospace; font-size: 10.5px; fill: #1e293b; }
+      .rel-label { font-family: Arial, sans-serif; font-size: 11px; fill: #334155; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155" />
+    </marker>
+    <marker id="impl" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L11,6 L0,12 z" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+    </marker>
+  </defs>
+
+  <rect width="1140" height="710" fill="#f1f5f9"/>
+  <text x="30" y="36" class="title">Diagrama de Clases UML — Patrón Role Object (Identidad y Roles Múltiples)</text>
+  <text x="30" y="56" class="subtitle">Paquete base: mx.com.cuh.roles | PersonaBase conserva la identidad y administra objetos RolPersona</text>
+
+  <!-- Paquete Entidad -->
+  <rect x="25" y="82" width="445" height="600" rx="8" class="pkg"/>
+  <text x="40" y="104" class="pkg-label">paquete: entidad (Identidad central y registro de roles)</text>
+
+  <rect x="55" y="130" width="385" height="235" rx="4" class="box"/>
+  <rect x="55" y="130" width="385" height="36" rx="4" class="box-header"/>
+  <text x="247" y="144" text-anchor="middle" class="stereotype">&lt;&lt;Core Entity&gt;&gt;</text>
+  <text x="247" y="159" text-anchor="middle" class="class-name">PersonaBase</text>
+  <text x="67" y="188" class="member">- identificador: String</text>
+  <text x="67" y="206" class="member">- nombreCompleto: String</text>
+  <text x="67" y="224" class="member">- correo: String</text>
+  <text x="67" y="242" class="member">- rolesActivos: Map&lt;Class, RolPersona&gt;</text>
+  <line x1="55" y1="256" x2="440" y2="256" stroke="#cbd5e1"/>
+  <text x="67" y="278" class="member">+ asignarRol(tipoRol, rol): void</text>
+  <text x="67" y="296" class="member">+ quitarRol(tipoRol): void</text>
+  <text x="67" y="314" class="member">+ obtenerRol(tipoRol): Optional&lt;T&gt;</text>
+  <text x="67" y="332" class="member">+ tieneRol(tipoRol): boolean</text>
+
+  <rect x="55" y="445" width="385" height="145" rx="4" class="box"/>
+  <rect x="55" y="445" width="385" height="34" rx="4" class="box-header"/>
+  <text x="247" y="466" text-anchor="middle" class="class-name">CoordinadorActividades</text>
+  <text x="67" y="502" class="member">+ ejecutarFlujoPersona(persona: PersonaBase): void</text>
+  <text x="67" y="524" class="member">Consulta roles activos y ejecuta sus acciones</text>
+
+  <!-- Paquete Modelo de Roles -->
+  <rect x="505" y="82" width="610" height="600" rx="8" class="pkg"/>
+  <text x="520" y="104" class="pkg-label">paquete: modelo (Roles independientes bajo RolPersona)</text>
+
+  <rect x="655" y="122" width="310" height="92" rx="4" class="box"/>
+  <rect x="655" y="122" width="310" height="34" rx="4" class="box-header-iface"/>
+  <text x="810" y="135" text-anchor="middle" class="stereotype">&lt;&lt;Role Interface&gt;&gt;</text>
+  <text x="810" y="149" text-anchor="middle" class="class-name">RolPersona</text>
+  <text x="667" y="178" class="member">+ getNombreRol(): String</text>
+  <text x="667" y="196" class="member">+ getPersona(): PersonaBase</text>
+
+  <rect x="525" y="275" width="275" height="125" rx="4" class="box"/>
+  <rect x="525" y="275" width="275" height="34" rx="4" class="box-header-role"/>
+  <text x="662" y="295" text-anchor="middle" class="class-name">RolAutorCodigo</text>
+  <text x="537" y="328" class="member">- persona, repositorioPrincipal</text>
+  <text x="537" y="350" class="member">+ publicarCambio(rama, resumen): void</text>
+
+  <rect x="820" y="275" width="275" height="125" rx="4" class="box"/>
+  <rect x="820" y="275" width="275" height="34" rx="4" class="box-header-role"/>
+  <text x="957" y="295" text-anchor="middle" class="class-name">RolRevisorArquitectura</text>
+  <text x="832" y="328" class="member">- persona, areaEvaluacion</text>
+  <text x="832" y="350" class="member">+ aprobarDiseno(modulo, dictamen): void</text>
+
+  <rect x="655" y="455" width="310" height="125" rx="4" class="box"/>
+  <rect x="655" y="455" width="310" height="34" rx="4" class="box-header-role"/>
+  <text x="810" y="475" text-anchor="middle" class="class-name">RolInstructorTaller</text>
+  <text x="667" y="508" class="member">- persona, cohorte</text>
+  <text x="667" y="530" class="member">+ impartirSesion(tema, duracion): void</text>
+
+  <!-- Relaciones -->
+  <line x1="440" y1="185" x2="655" y2="168" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="475" y="166" class="rel-label">administra 0..n roles</text>
+
+  <line x1="662" y1="275" x2="765" y2="214" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#impl)"/>
+  <line x1="957" y1="275" x2="855" y2="214" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#impl)"/>
+  <line x1="810" y1="455" x2="810" y2="214" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#impl)"/>
+
+  <line x1="247" y1="445" x2="247" y2="365" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+</svg>
